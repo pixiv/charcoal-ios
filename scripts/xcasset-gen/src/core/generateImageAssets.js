@@ -5,6 +5,7 @@ import { parseV1IconLayout } from '../parsers/v1IconLayoutParser.js'
 import { parseV2IconLayout } from '../parsers/v2IconLayoutParser.js'
 import { toImageSetOutput } from '../mappers/assetNameMapper.js'
 import { ensureDir, removeDirIfExists } from '../utils/fs.js'
+import { normalizePDFTimestamps } from '../utils/pdf.js'
 
 function createXCAssetInfoJSON() {
   return {
@@ -54,7 +55,8 @@ export async function generateImageAssets(version, inputDir, outputDir) {
     const mapped = toImageSetOutput(parsed, outputDir)
 
     await ensureDir(mapped.outputAssetDir)
-    await fs.copyFile(parsed.sourcePath, mapped.outputPDFPath)
+    const pdf = await fs.readFile(parsed.sourcePath)
+    await fs.writeFile(mapped.outputPDFPath, normalizePDFTimestamps(pdf))
     await fs.writeFile(
       path.join(mapped.outputAssetDir, 'Contents.json'),
       JSON.stringify(createUniversalImageJson(parsed.filename)),
