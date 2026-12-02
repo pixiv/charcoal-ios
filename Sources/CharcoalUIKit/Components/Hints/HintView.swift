@@ -1,5 +1,6 @@
 import UIKit
 
+@available(*, deprecated, message: "CharcoalHintView is deprecated and will be removed in a future release.")
 public class CharcoalHintView: UIView {
     lazy var hStackView: UIStackView = {
         let stackView = UIStackView()

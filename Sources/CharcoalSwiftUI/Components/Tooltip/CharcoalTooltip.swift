@@ -205,6 +205,7 @@ public extension View {
      Text("Hello").charcoalTooltip(isPresenting: $isPresenting, text: "This is a tooltip")
      ```
      */
+    @available(*, deprecated, message: "charcoalTooltip is deprecated and will be removed in a future release.")
     func charcoalTooltip(
         isPresenting: Binding<Bool>,
         text: String,

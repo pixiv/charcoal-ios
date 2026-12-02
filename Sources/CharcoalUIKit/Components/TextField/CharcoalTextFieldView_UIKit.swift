@@ -1,8 +1,10 @@
 import UIKit
 
 /// NOTE: - ここにCharcoalTextFieldView特有の処理を追加する
+@available(*, deprecated, message: "CharcoalTextFieldView is deprecated and will be removed in a future release.")
 public protocol CharcoalTextFieldViewDelegate: UITextFieldDelegate {}
 
+@available(*, deprecated, message: "CharcoalTextFieldView is deprecated and will be removed in a future release.")
 public class CharcoalTextFieldView: UIStackView {
     public var lengthLimit: Int = 0 {
         didSet {

@@ -7,6 +7,7 @@ import UIKit
     CharcoalSpinner.show()
     ```
  */
+@available(*, deprecated, message: "CharcoalSpinner is deprecated and will be removed in a future release.")
 public class CharcoalSpinner: UIView {
     /// The window to display the spinner in.
     var mainView: UIView!

@@ -1,5 +1,6 @@
 import SwiftUI
 
+@available(*, deprecated, message: "CharcoalHint is deprecated and will be removed in a future release.")
 public struct CharcoalHint: View {
     /// The text of the  hint view
     let text: String

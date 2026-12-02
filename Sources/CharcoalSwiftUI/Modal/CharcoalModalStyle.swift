@@ -1,5 +1,6 @@
 import SwiftUI
 
+@available(*, deprecated, message: "CharcoalModalStyle is deprecated and will be removed in a future release.")
 public enum CharcoalModalStyle {
     case center
     case bottomSheet

@@ -1,5 +1,6 @@
 import UIKit
 
+@available(*, deprecated, message: "CharcoalBalloon is deprecated and will be removed in a future release.")
 public class CharcoalBalloon {}
 
 public extension CharcoalBalloon {

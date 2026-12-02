@@ -1,5 +1,6 @@
 import SwiftUI
 
+@available(*, deprecated, message: "CharcoalSpinner is deprecated and will be removed in a future release.")
 public struct CharcoalSpinner: View {
     let spinnerSize: CGFloat
     let transparentBackground: Bool
@@ -43,6 +44,7 @@ public struct CharcoalSpinner: View {
     }
 }
 
+@available(*, deprecated, message: "CharcoalSpinner is deprecated and will be removed in a future release.")
 public struct CharcoalSpinnerModifier: ViewModifier {
     /// Presentation `Binding<Bool>`
     @Binding var isPresenting: Bool
@@ -106,6 +108,7 @@ public extension View {
         }
         ```
      */
+    @available(*, deprecated, message: "charcoalSpinner is deprecated and will be removed in a future release.")
     func charcoalSpinner(
         isPresenting: Binding<Bool>,
         spinnerSize: CGFloat = 48,

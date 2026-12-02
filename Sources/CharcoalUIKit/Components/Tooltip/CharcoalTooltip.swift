@@ -1,5 +1,6 @@
 import UIKit
 
+@available(*, deprecated, message: "CharcoalTooltip is deprecated and will be removed in a future release.")
 public class CharcoalTooltip {}
 
 public extension CharcoalTooltip {

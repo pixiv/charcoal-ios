@@ -1,5 +1,6 @@
 import UIKit
 
+@available(*, deprecated, message: "CharcoalTextField is deprecated and will be removed in a future release.")
 public class CharcoalTextField: UITextField {
     public var lengthLimit: Int = 0 {
         didSet {

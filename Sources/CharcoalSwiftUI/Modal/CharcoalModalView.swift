@@ -218,6 +218,7 @@ public extension View {
      }
      ```
      */
+    @available(*, deprecated, message: "charcoalModal is deprecated and will be removed in a future release.")
     func charcoalModal(
         title: String? = nil,
         style: CharcoalModalStyle = .center,
