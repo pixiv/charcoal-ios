@@ -8,12 +8,10 @@ extension UILabel {
             } else {
                 font = UIFont.systemFont(ofSize: fontSize, weight: .bold).scaledFont
             }
+        } else if isMono {
+            font = UIFont.monospacedSystemFont(ofSize: fontSize, weight: .regular).scaledFont
         } else {
-            if isMono {
-                font = UIFont.monospacedSystemFont(ofSize: fontSize, weight: .regular).scaledFont
-            } else {
-                font = UIFont.systemFont(ofSize: fontSize).scaledFont
-            }
+            font = UIFont.systemFont(ofSize: fontSize).scaledFont
         }
     }
 
