@@ -9,6 +9,9 @@ Charcoal Hints are designed to display in page hints and tips to the user.
         alt: "Charcoal Hints are designed to display in page hints and tips to the user.")
 }
 
+> Warning: このコンポーネントは deprecated です。今後のリリースで削除されます。
+> 移行方法は <doc:MigrationGuideSwiftUI> / <doc:MigrationGuideUIKit> を参照してください。
+
 ## Usage
 
 ### SwiftUI Hints

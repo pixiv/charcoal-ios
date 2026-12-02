@@ -56,6 +56,7 @@ public final class ContentViewController: UIViewController {
         case spinners = "Spinners"
         case hints = "Hints"
         case balloons = "Balloons"
+        case migration = "Migration"
 
         var viewController: UIViewController {
             switch self {
@@ -85,6 +86,8 @@ public final class ContentViewController: UIViewController {
                 return HintsViewController()
             case .balloons:
                 return BalloonsViewController()
+            case .migration:
+                return MigrationViewController()
             }
         }
     }

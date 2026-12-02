@@ -9,6 +9,9 @@ Charcoal Textfields are designed to be used in a variety of contexts and are hig
         alt: "Charcoal Textfields are designed to be used in a variety of contexts and are highly customizable.")
 }
 
+> Warning: このコンポーネントは deprecated です。今後のリリースで削除されます。
+> 移行方法は <doc:MigrationGuideSwiftUI> / <doc:MigrationGuideUIKit> を参照してください。
+
 ## Usage
 
 ### SwiftUI

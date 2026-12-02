@@ -9,6 +9,9 @@ Charcoal Modals are designed to show a message in a modal container.
         alt: "Charcoal Modals are designed to show a message in a modal container.")
 }
 
+> Warning: このコンポーネントは deprecated です。今後のリリースで削除されます。
+> 移行方法は <doc:MigrationGuideSwiftUI> を参照してください。
+
 ## Usage
 
 ### SwiftUI

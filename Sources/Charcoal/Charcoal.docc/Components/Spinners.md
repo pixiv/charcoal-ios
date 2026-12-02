@@ -9,6 +9,9 @@ Charcoal Spinners are designed to display a loading state.
         alt: "Charcoal spinners are designed to display a loading state.")
 }
 
+> Warning: このコンポーネントは deprecated です。今後のリリースで削除されます。
+> 移行方法は <doc:MigrationGuideSwiftUI> / <doc:MigrationGuideUIKit> を参照してください。
+
 ## Usage
 
 ### SwiftUI Spinners

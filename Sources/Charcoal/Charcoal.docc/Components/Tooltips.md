@@ -9,6 +9,9 @@ Charcoal Tooltips can be used to provide additional information about an element
         alt: "Charcoal Tooltips can be used to provide additional information about an element when the user click on it.")
 }
 
+> Warning: このコンポーネントは deprecated です。今後のリリースで削除されます。
+> 移行方法は <doc:MigrationGuideSwiftUI> / <doc:MigrationGuideUIKit> を参照してください。
+
 ## Usage
 
 ### SwiftUI Tooltips

@@ -59,6 +59,9 @@ public struct ContentView: View {
                 NavigationLink(destination: BalloonsView().charcoalOverlayContainer()) {
                     Text("Balloons")
                 }
+                NavigationLink(destination: MigrationView()) {
+                    Text("Migration")
+                }
             }
             .navigationBarTitle("Charcoal")
         }
