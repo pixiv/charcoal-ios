@@ -13,7 +13,7 @@
   "dependencies": {
     "@babel/runtime": "^7.28.6",
     "fs-extra": "^11.4.1",
-    "globby": "^16.1.1",
+    "globby": "^16.2.4",
     "yargs": "^18.2.0"
   }
 }
