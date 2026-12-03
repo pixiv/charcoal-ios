@@ -14,9 +14,24 @@ jobs:
         with:
           xcode-version: latest-stable
 
+      # SwiftLint ships a prebuilt binary as an artifact bundle (SwiftLintBinary),
+      # which `swift package resolve` downloads with the version pinned in BuildTools/Package.resolved.
+      # Fall back to building from source only when the bundle is not available.
+      - name: Install SwiftLint
+        run: |
+          swift package --package-path BuildTools resolve
+          SWIFTLINT=$(find "$PWD/BuildTools/.build/artifacts" -path '*/SwiftLintBinary.artifactbundle/swiftlint-*-macos/bin/swiftlint' -type f 2>/dev/null | head -n 1)
+          if [ -z "$SWIFTLINT" ]; then
+            echo "::warning::SwiftLint artifact bundle not found. Building from source."
+            swift build -c release --package-path BuildTools --product swiftlint
+            SWIFTLINT="$(swift build -c release --package-path BuildTools --show-bin-path)/swiftlint"
+          fi
+          echo "SWIFTLINT=$SWIFTLINT" >> "$GITHUB_ENV"
+
       - name: SwiftLint
         run: |
-          swift run -c release --package-path BuildTools swiftlint lint --config .swiftlint.yml --reporter html > report.html
+          "$SWIFTLINT" version
+          "$SWIFTLINT" lint --config .swiftlint.yml --reporter html > report.html
         continue-on-error: true
 
       - uses: actions/upload-artifact@v7
