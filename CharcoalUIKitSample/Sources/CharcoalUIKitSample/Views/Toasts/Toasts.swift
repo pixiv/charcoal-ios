@@ -157,7 +157,7 @@ extension ToastsViewController: UITableViewDelegate, UITableViewDataSource {
 
             if shouldAutoDismiss {
                 Task { @MainActor in
-                    try? await Task.sleep(nanoseconds: 2_000_000_000)
+                    try? await Task.sleep(nanoseconds: 2000000000)
                     CharcoalToast.dismiss(id: toastID)
                 }
             }
@@ -186,7 +186,7 @@ extension ToastsViewController: UITableViewDelegate, UITableViewDataSource {
 
             if shouldAutoDismiss {
                 Task { @MainActor in
-                    try? await Task.sleep(nanoseconds: 2_000_000_000)
+                    try? await Task.sleep(nanoseconds: 2000000000)
                     CharcoalSnackBar.dismiss(id: toastID)
                 }
             }

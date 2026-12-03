@@ -21,13 +21,11 @@ extension ChacoalOverlayManager {
     func setupSuperView(view: UIView?) {
         if let view = view {
             mainView = view
-        } else {
-            if mainView == nil {
-                let scene = UIApplication.shared.connectedScenes
-                    .compactMap { $0 as? UIWindowScene }
-                    .first { $0.activationState == .foregroundActive }
-                mainView = scene?.windows.first { $0.isKeyWindow } ?? scene?.windows.first
-            }
+        } else if mainView == nil {
+            let scene = UIApplication.shared.connectedScenes
+                .compactMap { $0 as? UIWindowScene }
+                .first { $0.activationState == .foregroundActive }
+            mainView = scene?.windows.first { $0.isKeyWindow } ?? scene?.windows.first
         }
     }
 }
