@@ -11,6 +11,12 @@ public struct CharcoalFoundation: Codable {
     public let spacing: CharcoalSpacing
     public let typography: CharcoalTypography
 
+    public enum CodingKeys: String, CodingKey {
+        case borderRadius = "borderRadius"
+        case spacing = "spacing"
+        case typography = "typography"
+    }
+
     public init(borderRadius: CharcoalBorderRadius, spacing: CharcoalSpacing, typography: CharcoalTypography) {
         self.borderRadius = borderRadius
         self.spacing = spacing
@@ -59,15 +65,20 @@ public extension CharcoalFoundation {
 
 // MARK: - CharcoalBorderRadius
 public struct CharcoalBorderRadius: Codable {
-    public let the4, the8, the16, the24: Int
-    public let none, oval: Int
+    public let the4: Int
+    public let the8: Int
+    public let the16: Int
+    public let the24: Int
+    public let none: Int
+    public let oval: Int
 
     public enum CodingKeys: String, CodingKey {
         case the4 = "4"
         case the8 = "8"
         case the16 = "16"
         case the24 = "24"
-        case none, oval
+        case none = "none"
+        case oval = "oval"
     }
 
     public init(the4: Int, the8: Int, the16: Int, the24: Int, none: Int, oval: Int) {
@@ -127,9 +138,17 @@ public extension CharcoalBorderRadius {
 
 // MARK: - CharcoalSpacing
 public struct CharcoalSpacing: Codable {
-    public let the0, the4, the8, the16: Int
-    public let the24, the40, the64, the104: Int
-    public let the168, the272, the440: Int
+    public let the0: Int
+    public let the4: Int
+    public let the8: Int
+    public let the16: Int
+    public let the24: Int
+    public let the40: Int
+    public let the64: Int
+    public let the104: Int
+    public let the168: Int
+    public let the272: Int
+    public let the440: Int
 
     public enum CodingKeys: String, CodingKey {
         case the0 = "0"
@@ -219,6 +238,10 @@ public extension CharcoalSpacing {
 public struct CharcoalTypography: Codable {
     public let size: CharcoalSize
 
+    public enum CodingKeys: String, CodingKey {
+        case size = "size"
+    }
+
     public init(size: CharcoalSize) {
         self.size = size
     }
@@ -261,7 +284,10 @@ public extension CharcoalTypography {
 
 // MARK: - CharcoalSize
 public struct CharcoalSize: Codable {
-    public let the12, the14, the16, the20: CharcoalThe12
+    public let the12: CharcoalThe12
+    public let the14: CharcoalThe12
+    public let the16: CharcoalThe12
+    public let the20: CharcoalThe12
     public let the32: CharcoalThe12
 
     public enum CodingKeys: String, CodingKey {
@@ -326,7 +352,13 @@ public extension CharcoalSize {
 
 // MARK: - CharcoalThe12
 public struct CharcoalThe12: Codable {
-    public let fontSize, lineHeight: Int
+    public let fontSize: Int
+    public let lineHeight: Int
+
+    public enum CodingKeys: String, CodingKey {
+        case fontSize = "fontSize"
+        case lineHeight = "lineHeight"
+    }
 
     public init(fontSize: Int, lineHeight: Int) {
         self.fontSize = fontSize
