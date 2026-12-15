@@ -23,9 +23,6 @@ public struct MigrationView: View {
                 NavigationLink(destination: SpinnerMigrationView()) {
                     Text("Spinner")
                 }
-                NavigationLink(destination: TextFieldMigrationView()) {
-                    Text("TextField")
-                }
             } footer: {
                 Text("各画面で、廃止予定の Charcoal コンポーネントと移行先の標準 API を並べて比較できます。")
             }

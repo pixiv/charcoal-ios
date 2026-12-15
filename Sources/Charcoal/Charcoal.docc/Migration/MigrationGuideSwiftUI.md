@@ -13,7 +13,6 @@
 | `charcoalBalloon(...)` | `popover` |
 | `charcoalTooltip(...)` | TipKit（iOS 17 未満は `popover`） |
 | `charcoalSpinner(...)` / `CharcoalSpinner` | `ProgressView` |
-| `charcoalTextField(...)` | `TextField` |
 
 Typography や Button、Color など、廃止されないコンポーネントは引き続き使えます。
 以下のサンプルでも、見た目を Charcoal に揃えるために使っています。
@@ -321,49 +320,3 @@ content
 | `spinnerSize` | `.controlSize(_:)` または `.scaleEffect(_:)` |
 | `transparentBackground: true` | `.background` を指定しない |
 | `interactionPassthrough: true` | 全面の背景（`Color.white.opacity(0.01)`）を置かない |
-
-## TextField
-
-`TextField` をそのまま使います。
-ラベル・文字数・補足テキストは、`VStack` で `TextField` の上下に並べます。
-
-```swift
-struct ProfileNameField: View {
-    @State private var name = ""
-    private let limit = 10
-
-    private var hasError: Bool { name.count > limit }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("ニックネーム")
-                .charcoalTypography14Regular()
-                .charcoalOnSurfaceText1()
-
-            HStack(spacing: 10) {
-                TextField("ニックネームを入力", text: $name)
-                    .charcoalTypography14Regular(isSingleLine: true)
-                Text("\(name.count)/\(limit)")
-                    .charcoalTypography14Regular(isSingleLine: true)
-                    .foregroundStyle(charcoalColor: hasError ? .assertive : .text3)
-            }
-            .padding(EdgeInsets(top: 10, leading: 8, bottom: 10, trailing: 8))
-            .background(charcoalColor: .surface3)
-            .cornerRadius(4)
-
-            if hasError {
-                Text("\(limit)文字以内で入力してください")
-                    .charcoalTypography14Regular()
-                    .foregroundStyle(charcoalColor: .assertive)
-            }
-        }
-    }
-}
-```
-
-| `charcoalTextField` | 標準 API |
-| --- | --- |
-| `label` | `TextField` の上に `Text` を置く |
-| `countLabel` | `TextField` の横に `Text` を置く |
-| `assistiveText` | `TextField` の下に `Text` を置く |
-| `hasError` | 呼び出し側の状態に応じて色を変える |

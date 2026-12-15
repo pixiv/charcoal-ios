@@ -8,7 +8,6 @@ final class MigrationViewController: UIViewController {
         case balloon = "Balloon"
         case tooltip = "Tooltip"
         case spinner = "Spinner"
-        case textField = "TextField"
 
         func makeViewController() -> UIViewController {
             switch self {
@@ -20,8 +19,6 @@ final class MigrationViewController: UIViewController {
                 return TooltipMigrationViewController()
             case .spinner:
                 return SpinnerMigrationViewController()
-            case .textField:
-                return TextFieldMigrationViewController()
             }
         }
     }

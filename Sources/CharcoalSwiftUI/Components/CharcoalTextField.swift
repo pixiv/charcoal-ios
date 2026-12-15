@@ -70,7 +70,6 @@ struct CharcoalTextFieldStyleModifier: ViewModifier {
 }
 
 public extension View {
-    @available(*, deprecated, message: "charcoalTextField is deprecated and will be removed in a future release.")
     func charcoalTextField(
         label: Binding<String> = .constant(""),
         countLabel: Binding<String> = .constant(""),

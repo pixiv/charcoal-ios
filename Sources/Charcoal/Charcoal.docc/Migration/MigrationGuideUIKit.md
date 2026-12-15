@@ -12,7 +12,6 @@
 | `CharcoalBalloon` | `UIPopoverPresentationController` |
 | `CharcoalTooltip` | TipKit（iOS 17 未満は `UIPopoverPresentationController`） |
 | `CharcoalSpinner` | `UIActivityIndicatorView` |
-| `CharcoalTextField` / `CharcoalTextFieldView` | `UITextField` |
 
 Modal には UIKit 版がありません。SwiftUI 版の移行方法は <doc:MigrationGuideSwiftUI> を参照してください。
 
@@ -284,63 +283,3 @@ indicator.stopAnimating()
 | `transparentBackground: false` | インジケーターの背後に背景ビューを置く |
 | `interactionPassthrough: false` | 画面全体を覆うビューを置いて、背面のタップを止める |
 | `on: view` | インジケーターを追加する親ビュー |
-
-## TextField
-
-`UITextField` をそのまま使います。
-
-```swift
-let textField = UITextField()
-textField.placeholder = "ニックネームを入力"
-textField.borderStyle = .roundedRect
-```
-
-Charcoal の見た目に揃える場合は、背景色と角丸、内側の余白を指定します。
-
-```swift
-final class PaddedTextField: UITextField {
-    private let padding = UIEdgeInsets(top: 10, left: 8, bottom: 10, right: 8)
-
-    override func textRect(forBounds bounds: CGRect) -> CGRect {
-        bounds.inset(by: padding)
-    }
-
-    override func editingRect(forBounds bounds: CGRect) -> CGRect {
-        bounds.inset(by: padding)
-    }
-
-    override func placeholderRect(forBounds bounds: CGRect) -> CGRect {
-        bounds.inset(by: padding)
-    }
-}
-
-let textField = PaddedTextField()
-textField.backgroundColor = CharcoalAsset.ColorPaletteGenerated.surface3.color
-textField.textColor = CharcoalAsset.ColorPaletteGenerated.text2.color
-textField.layer.cornerRadius = 4
-```
-
-`lengthLimit` 相当の文字数制限は、`UITextFieldDelegate` で実装します。
-
-```swift
-extension ViewController: UITextFieldDelegate {
-    func textField(
-        _ textField: UITextField,
-        shouldChangeCharactersIn range: NSRange,
-        replacementString string: String
-    ) -> Bool {
-        let current = textField.text ?? ""
-        guard let range = Range(range, in: current) else { return false }
-        let updated = current.replacingCharacters(in: range, with: string)
-        return updated.count <= 10
-    }
-}
-```
-
-`CharcoalTextFieldView` のタイトル・文字数・エラーテキストは、`UIStackView` で `UILabel` と `UITextField` を並べて実装します。
-エラー時の枠線は `layer.borderColor` / `layer.borderWidth` で表現できます。
-
-```swift
-textField.layer.borderWidth = hasError ? 1 : 0
-textField.layer.borderColor = CharcoalAsset.ColorPaletteGenerated.assertive.color.cgColor
-```

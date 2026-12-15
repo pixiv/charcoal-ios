@@ -26,7 +26,7 @@ PIXIV Design System
 
 ### Migration Guides
 
-Modal・Hints・Balloons・Tooltips・Spinners・TextFields は deprecated になり、今後のリリースで削除されます。
+Modal・Hints・Balloons・Tooltips・Spinners は deprecated になり、今後のリリースで削除されます。
 以下のガイドを参考に、標準 API へ移行してください。
 
 - <doc:MigrationGuideSwiftUI>
