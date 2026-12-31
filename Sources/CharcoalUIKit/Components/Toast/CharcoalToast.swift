@@ -13,6 +13,7 @@ public extension CharcoalToast {
         - screenEdge: The edge of the screen where the toast will be displayed.
         - screenEdgeSpacing: The spacing between the toast and the screen edge.
         - actionCallback: The callback to be called when the action button is tapped
+        - showsActionButton: Whether to show the action button. The default value is `true`.
         - on: The view on which the toast will be displayed.
 
      # Example #
@@ -28,9 +29,10 @@ public extension CharcoalToast {
         screenEdge: CharcoalPopupViewEdge = .bottom,
         screenEdgeSpacing: CGFloat = 120,
         actionCallback: ActionCallback? = nil,
+        showsActionButton: Bool = true,
         on: UIView? = nil
     ) -> CharcoalIdentifiableOverlayView.IDValue {
-        let toastView = CharcoalToastView(text: text, maxWidth: maxWidth, appearance: appearance, actionCallback: {})
+        let toastView = CharcoalToastView(text: text, maxWidth: maxWidth, appearance: appearance, actionCallback: showsActionButton ? {} : nil)
 
         toastView.translatesAutoresizingMaskIntoConstraints = false
 
@@ -40,10 +42,10 @@ public extension CharcoalToast {
 
         let toastID = containerView.id
 
-        toastView.actionCallback = {
+        toastView.actionCallback = showsActionButton ? {
             actionCallback?()
             CharcoalToast.dismiss(id: toastID)
-        }
+        } : nil
 
         var constraints = [
             toastView.centerXAnchor.constraint(equalTo: containerView.centerXAnchor)
@@ -109,6 +111,7 @@ public extension CharcoalToast {
     DispatchQueue.main.async {
         CharcoalToast.show(text: "Hello World", appearance: .success, screenEdge: .top)
         CharcoalToast.show(text: "こんにちは This is a tooltip and here is testing it's multiple line feature", appearance: .error, screenEdge: .bottom)
+        CharcoalToast.show(text: "Toast without action button", screenEdge: .bottom, screenEdgeSpacing: 220, showsActionButton: false)
     }
 
     DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
