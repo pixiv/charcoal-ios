@@ -163,6 +163,12 @@ class CharcoalToastView: UIView {
         capsuleShape.frame = bounds
         layer.cornerRadius = min(cornerRadius, bounds.height / 2.0)
     }
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        // cgColor needs manually update
+        layer.borderColor = borderColor.cgColor
+    }
 }
 
 @available(iOS 17.0, *)
