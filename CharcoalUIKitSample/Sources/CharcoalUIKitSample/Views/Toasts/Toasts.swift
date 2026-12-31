@@ -22,6 +22,8 @@ enum ToastsTitles: String, CaseIterable {
     case normalWithAction = "with Action"
     case errorWithAction = "error with Action"
     case withoutAutoDismiss = "without Auto Dismiss"
+    case withoutActionButton = "without Action Button"
+    case errorWithoutActionButton = "error without Action Button"
 
     var text: String {
         switch self {
@@ -33,6 +35,10 @@ enum ToastsTitles: String, CaseIterable {
             return "こんにちは This is a tooltip and here is testing it's multiple line feature"
         case .withoutAutoDismiss:
             return "Hello World"
+        case .withoutActionButton:
+            return "Hello World"
+        case .errorWithoutActionButton:
+            return "こんにちは This is a tooltip and here is testing it's multiple line feature"
         }
     }
 
@@ -153,6 +159,15 @@ extension ToastsViewController: UITableViewDelegate, UITableViewDataSource {
                     print("Clicked on action")
                 })
                 shouldAutoDismiss = false
+            case .withoutActionButton:
+                toastID = CharcoalToast.show(text: titleCase.text, screenEdge: .top, showsActionButton: false)
+            case .errorWithoutActionButton:
+                toastID = CharcoalToast.show(
+                    text: titleCase.text,
+                    appearance: .error,
+                    screenEdge: .bottom,
+                    showsActionButton: false
+                )
             }
 
             if shouldAutoDismiss {
